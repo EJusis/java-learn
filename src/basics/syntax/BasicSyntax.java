@@ -1,8 +1,10 @@
 package basics.syntax;
+import java.util.Scanner;
 
 public class BasicSyntax {
     static void main(String[] args) {
 //        variables();
+        userInput();
     }
 
     static void variables() {
@@ -57,5 +59,36 @@ public class BasicSyntax {
         // strings are for series of characters - NOTE: wrap value in double quotes and type starts with an uppercase
         String name = "John Doe";
         String food = "Tuna";
+    }
+
+    static void userInput() {
+// We use Scanner object from utilities to read user input
+// NOTE: if you read integer/double first and then want to read text, add scanner.nextLine() because it adds \n
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter your age: ");
+        int age = scanner.nextInt();
+        System.out.println("Your age is " + age);
+        scanner.nextLine();
+
+        System.out.print("Enter your name: ");
+        String name = scanner.nextLine();
+        System.out.println("Hello " + name);
+
+        System.out.print("Enter your grade: ");
+        double grade = scanner.nextDouble();
+        System.out.println("Your gpa is " + grade);
+
+        System.out.print("Are you a student? (true/false): ");
+        boolean isStudent = scanner.nextBoolean();
+
+        if (isStudent){
+            System.out.println("You are a student!");
+        }
+        else {
+            System.out.println("You are not a student!");
+        }
+
+        scanner.close();
     }
     }

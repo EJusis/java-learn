@@ -1,7 +1,28 @@
 package basics.syntax;
+import java.util.Scanner;
 
 public class BasicSyntaxExercises {
     static void main() {
+//        printUserProfile();
+        calculateRectangleArea();
+    }
+
+    static void calculateRectangleArea() {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter rectangle length: ");
+        double length = scanner.nextDouble();
+
+        System.out.print("Enter rectangle width: ");
+        double width = scanner.nextDouble();
+
+        double rectangleArea = length * width;
+        System.out.printf("Rectangle area is: %.2f%n", rectangleArea);
+
+        scanner.close();
+    }
+
+    static void printUserProfile() {
         String firstName = "John";
         String lastName = "Smith";
         int age = 28;
@@ -29,4 +50,8 @@ public class BasicSyntaxExercises {
         System.out.println("Student: " + isStudent);
         System.out.printf("Steps/day: %d (exact: %.2f)%n", avgStepsPerDay, avgStepsPerDayWithDecimal);
     }
+
+
 }
+
+
